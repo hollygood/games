@@ -1,0 +1,7 @@
+{
+  "title": "Shh, Bear!",
+  "tagline": "Tiptoe up to the sleeping bear, then freeze like a statue when it wakes.",
+  "controls": ["webcam sneaking and freezing", "keyboard", "touch"],
+  "color": "#8df0b4",
+  "order": 3
+}

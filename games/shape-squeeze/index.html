@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Squeeze</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='3' width='32' height='29' rx='6' fill='%23ff5f93'/><g stroke='%238e1c4d' stroke-width='6' stroke-linecap='round'><path d='M16 16v6M16 17L6 11M16 17l10-6M16 22l-5 8M16 22l5 8'/></g><circle cx='16' cy='11' r='5' fill='%238e1c4d'/></svg>">
+<link rel="preload" href="assets/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="menu">
+<canvas id="stage" aria-label="Shape Squeeze play area"></canvas>
+<a id="home" href="../../">All games</a>
+
+<main id="menu">
+  <h1>Shape Squeeze</h1>
+  <p id="how"></p>
+  <div id="modes"></div>
+  <p id="note"></p>
+</main>
+<div id="worlds" role="group" aria-label="Who squeezes?"></div>
+
+<section id="setup">
+  <h2 id="setupTitle"></h2>
+  <p id="setupText" role="status"></p>
+  <div class="row"><button id="setupRetry" class="main">Try again</button><button id="setupKeys" data-no-hand>Play without the camera</button><button id="setupBack">Menu</button></div>
+</section>
+
+<div id="hud"><div id="walls"></div><div id="hearts" role="img"></div></div>
+<p id="prompt" role="status"></p>
+<div id="cards" role="group" aria-label="Which shape fits?"></div>
+<button id="pause">Pause</button>
+
+<section id="paused" class="panel"><h2 id="pauseTitle"></h2><p id="pauseText"></p>
+  <div class="row"><button id="resume" class="main">Carry on</button><button id="quit">Menu</button></div></section>
+
+<section id="over" class="panel"><h2 id="overTitle"></h2><div id="stars" role="img"></div><p id="overStats"></p>
+  <div class="row"><button id="again" class="main">Play again</button><button id="toMenu">Menu</button></div></section>
+
+<nav id="settings" aria-label="Settings">
+  <button id="music"></button>
+  <button id="sfx"></button>
+  <button id="holes"></button>
+  <button id="cameraOff" data-no-hand>Turn camera off</button>
+  <button id="cameraOn">Turn camera on</button>
+</nav>
+
+<div id="camera"><video id="video" muted playsinline></video><canvas id="dots" width="480" height="360"></canvas><span id="cameraText"></span></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

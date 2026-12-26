@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shh, Bear!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='8' cy='8' r='6' fill='%238a5230'/><circle cx='24' cy='8' r='6' fill='%238a5230'/><circle cx='16' cy='18' r='13' fill='%239a5f38'/><ellipse cx='16' cy='22' rx='6' ry='5' fill='%23e2b083'/></svg>">
+<link rel="preload" href="../../shared/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="menu">
+<canvas id="stage" aria-label="Shh, Bear! play area"></canvas>
+<a id="home" href="../../">All games</a>
+
+<main id="menu">
+  <h1>Shh, Bear!</h1>
+  <p id="how"></p>
+  <div id="worlds" role="group" aria-label="Where is the bear?"></div>
+  <div id="modes"></div>
+  <p id="note"></p>
+</main>
+
+<section id="setup">
+  <h2 id="setupTitle"></h2>
+  <p id="setupText" role="status"></p>
+  <div class="row"><button id="setupRetry" class="main">Try again</button><button id="setupKeys" data-no-hand>Use the space bar</button><button id="setupBack">Menu</button></div>
+</section>
+
+<div id="hud"><div id="hearts" role="img"></div><button id="pause">Pause</button></div>
+<p id="prompt" role="status"></p>
+
+<section id="paused" class="panel"><h2 id="pauseTitle"></h2><p id="pauseText"></p>
+  <div class="row"><button id="resume" class="main">Carry on</button><button id="quit">Menu</button></div></section>
+
+<section id="over" class="panel"><h2 id="overTitle"></h2><div id="stars" role="img"></div><p id="overStats"></p>
+  <div class="row"><button id="again" class="main">Play again</button><button id="toMenu">Menu</button></div></section>
+
+<nav id="settings" aria-label="Settings">
+  <button id="music"></button>
+  <button id="sfx"></button>
+  <button id="wobble"></button>
+  <button id="cameraOff" data-no-hand>Turn camera off</button>
+  <button id="cameraOn">Turn camera on</button>
+</nav>
+
+<div id="camera"><video id="video" muted playsinline></video><canvas id="dots" width="480" height="360"></canvas><span id="cameraText"></span></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

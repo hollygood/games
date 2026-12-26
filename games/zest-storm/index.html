@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zest Storm</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff9416'/><circle cx='16' cy='16' r='12' fill='%23ffe7bd'/><path d='M5 24 28 6' stroke='%230b2530' stroke-width='4'/></svg>">
+<link rel="preload" href="../../shared/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="gate">
+<canvas id="stage" aria-label="Zest Storm play area"></canvas>
+
+<a id="home" href="../../">All games</a>
+
+<header id="title">
+  <h1>Zest Storm</h1>
+  <p class="on-menu coach"></p>
+</header>
+
+<main id="gate">
+  <p>Slice the fruit out of the air with your hand. Leave the thunderclouds alone.</p>
+  <div class="row">
+    <button id="withCamera" class="big">Play with my hands</button>
+    <button id="withMouse" class="big quiet">Play with the mouse</button>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="small">Stand about an arm's length or two from the camera. The picture stays on this computer: it is never saved or sent.</p>
+</main>
+
+<div id="hud">
+  <div><div id="score">0</div><div id="best"></div></div>
+  <div id="time"></div>
+  <div id="right"><div id="hearts" role="img"></div><button id="pause" aria-label="Pause"><span></span><span></span></button></div>
+</div>
+
+<section id="paused"><h2 id="pauseTitle">Paused</h2><p id="pauseText"></p><p class="coach"></p></section>
+<section id="over"><h2 id="overTitle"></h2><div id="overScore"></div><p id="overStats"></p><p class="coach"></p></section>
+
+<nav id="settings" aria-label="Settings">
+  <button id="music">Music</button>
+  <button id="sfx">Sounds</button>
+  <button id="reach" class="hands-only">Arm swing: medium</button>
+  <button id="cameraOff" data-no-hand class="hands-only">Turn camera off</button>
+  <button id="cameraOn" class="mouse-only">Turn camera on</button>
+</nav>
+
+<div id="camera"><video id="video" muted playsinline></video><canvas id="dots" width="320" height="240"></canvas><span>Show a hand</span></div>
+<div id="live" role="status" class="offscreen"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

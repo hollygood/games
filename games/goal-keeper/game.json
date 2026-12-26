@@ -1,0 +1,7 @@
+{
+  "title": "Goal Keeper",
+  "tagline": "You are in goal! Stop the ball with your hands, your head, your knees or your tummy.",
+  "controls": ["webcam whole body", "mouse", "keyboard", "touch"],
+  "color": "#ff6b4a",
+  "order": 6
+}

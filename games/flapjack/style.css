@@ -1,0 +1,163 @@
+@font-face { font-family: 'Titan One'; src: url(../../shared/fonts/titan-one.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Baloo 2'; font-weight: 400 800; src: url(../../shared/fonts/baloo-2.woff2) format('woff2'); }
+:root { --ink: #4a2410; --cream: #fff8e4; --berry: #d92644; --butter: #ffd84d; --blue: #1c4a86; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #40b0e8; color: var(--ink); font: 600 18px/1.35 'Baloo 2', system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+h1, h2, #score, #time, #overScore, #prompt, #modes b, .main { font-family: 'Titan One', system-ui, sans-serif; font-weight: 400; line-height: 1; }
+h1, #score, #time, #prompt { color: #fff; -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; }
+
+#home, #menu, #setup, #hud, #prompt, .panel, #settings, #camera { position: fixed; display: none; }
+[data-scene=menu] :is(#home, #menu, #settings), [data-scene=setup] #setup, [data-scene=paused] :is(#home, #paused, #settings), [data-scene=over] :is(#home, #over), [data-scene=ready] #prompt { display: block; }
+:is([data-scene=ready], [data-scene=playing]) #hud { display: grid; }
+
+button, #home { font: inherit; color: var(--ink); border: 3px solid var(--ink); cursor: pointer; background: var(--cream); border-radius: 14px; padding: 7px 16px; min-height: 46px; }
+button:hover, #home:hover { background: #fff; }
+#home { right: 18px; top: 18px; z-index: 1; text-decoration: none; }
+button:focus-visible, #home:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.main { font-size: 23px; background: var(--berry); color: #fff; padding: 11px 24px; }
+.main:hover { background: #ee3b58; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+#menu { left: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-54%); width: min(520px, 100vw - 40px); }
+h1 { font-size: clamp(56px, 15vh, 128px); margin-left: .06em; }
+#how { font-size: clamp(21px, 3.5vh, 31px); line-height: 1.2; margin: 2.2vh 0; max-width: 25em; color: #17324f; }
+#worlds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+#worlds button { padding: 0; border-radius: 16px; overflow: hidden; font-size: 16px; line-height: 1.2; transition: transform .12s; }
+#worlds button:hover { transform: translateY(-4px); }
+#worlds canvas { display: block; width: 100%; height: clamp(54px, 10vh, 84px); object-fit: cover; }
+#worlds span { display: block; padding: 3px 0; }
+#worlds [aria-pressed=true] { background: var(--blue); color: #fff; box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--blue); }
+#modes { display: grid; gap: 10px; }
+#modes button { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; text-align: left; padding: 11px 18px; border-radius: 18px; transition: transform .12s; }
+#modes button:hover { transform: translateX(8px); }
+#modes b { font-size: 26px; grid-column: 1; }
+#modes span { grid-column: 1; }
+#modes i { font-style: normal; font-size: 17px; grid-area: 1 / 2 / span 2; background: var(--butter); border-radius: 10px; padding: 4px 11px; }
+#modes i:empty { display: none; }
+.switch { display: inline-flex; margin-top: 18px; border: 3px solid var(--ink); border-radius: 15px; overflow: hidden; background: var(--cream); }
+.switch button { border: 0; border-radius: 0; }
+.switch [aria-pressed=true] { background: var(--blue); color: #fff; }
+.switch button:focus-visible { outline-offset: -5px; outline-color: var(--butter); }
+#note { margin-top: 14px; font-size: 16px; line-height: 1.25; background: rgba(255,248,228,.9); border-radius: 12px; padding: 8px 14px; width: fit-content; }
+#note:empty { display: none; }
+
+#setup { inset: 5vh 20px auto; text-align: center; }
+#setup h2 { font-size: clamp(30px, 6vh, 54px); color: #17324f; }
+#setupText { font-size: clamp(18px, 2.7vh, 24px); color: #17324f; margin: 1.2vh auto 0; max-width: 34em; min-height: 1.4em; }
+#setup .row { justify-content: center; margin-top: 1.6vh; }
+#setupRetry { display: none; }
+#setup.trouble #setupRetry { display: block; }
+#setup.trouble #setupText { background: var(--cream); color: var(--ink); border: 3px solid var(--berry); border-radius: 16px; padding: 14px 20px; }
+
+#hud { inset: 18px 24px auto; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
+#score { font-size: clamp(64px, 13vh, 120px); font-variant-numeric: tabular-nums; }
+#time { font-size: clamp(34px, 6vh, 54px); padding-top: 8px; }
+#right { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+#hearts { display: flex; gap: 6px; }
+.heart { width: 38px; height: 35px; background: var(--berry); clip-path: path('M19 35C6 25 0 18 0 10 0 4 5 0 10 0c4 0 7 2 9 5 2-3 5-5 9-5 5 0 10 4 10 10 0 8-6 15-19 25Z'); }
+.heart.lost { background: rgba(23,50,79,.35); }
+#pause { pointer-events: auto; display: flex; gap: 6px; align-items: center; justify-content: center; width: 48px; padding: 0; }
+#pause span { width: 7px; height: 18px; border-radius: 2px; background: var(--ink); }
+#prompt small { display: block; font-size: .5em; margin-top: .5em; color: var(--butter); }
+#prompt small:empty { display: none; }
+#prompt { letter-spacing: .03em; inset: 26vh 20px auto; text-align: center; font-size: clamp(38px, 8.5vh, 84px); pointer-events: none; }
+
+.panel { left: 50%; top: 47%; transform: translate(-50%, -50%); width: min(560px, 100vw - 32px); background: var(--cream); border: 5px solid var(--ink); border-radius: 30px; padding: 30px 28px 26px; text-align: center; }
+.panel .row { justify-content: center; }
+h2 { font-size: clamp(34px, 6.5vh, 54px); }
+.panel p { margin-top: 10px; font-size: 20px; }
+#overScore { font-size: clamp(90px, 20vh, 170px); color: var(--berry); margin-top: 8px; }
+#pauseText { font-size: clamp(20px, 3.4vh, 28px); line-height: 1.25; }
+#overHint { min-height: 1.2em; font: 400 clamp(26px, 5vh, 42px)/1.2 'Titan One', system-ui, sans-serif; color: var(--blue); }
+
+#settings { inset: auto 0 14px; text-align: center; pointer-events: none; }
+#settings button { pointer-events: auto; margin: 3px; }
+#settings .off { color: #8a7566; text-decoration: line-through; }
+body:not(.jump) #size, body:not(.camera-on) #cameraOff, .camera-on #cameraOn { display: none; }
+
+/* Worlds with a dark sky */
+.dark :is(#how, #setup h2, #setupText) { color: #fff; }
+.dark #setup.trouble #setupText { color: var(--ink); }
+.dark .heart.lost { background: rgba(255,255,255,.35); }
+
+/* On the left, behind the bird, so it never hides the next tower. */
+#camera { left: 18px; bottom: 18px; width: clamp(140px, 17vw, 260px); aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; background: #17324f; border: 4px solid var(--berry); pointer-events: none; }
+#camera.seen { border-color: #2f9e5f; }
+.camera-on #camera { display: block; }
+[data-scene=menu] #camera { left: auto; right: 18px; }
+[data-scene=setup].camera-on #camera { left: 50%; bottom: 3vh; transform: translateX(-50%); width: min(94vw, 76vh); }
+#camera > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#video { object-fit: cover; transform: scaleX(-1); }
+#cameraText { height: auto; inset: auto 0 0; text-align: center; font-size: 15px; padding: 2px; background: rgba(23,50,79,.85); color: #fff; }
+#cameraText:empty { display: none; }
+.offscreen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  #menu { top: 4vh; transform: none; }
+  h1 { font-size: clamp(48px, 16vw, 90px); }
+  #worlds { gap: 6px; }
+  #worlds button { font-size: 14px; }
+  .heart { zoom: .72; }
+  #right { flex-direction: column-reverse; align-items: flex-end; }
+  #prompt { font-size: 44px; top: 20vh; }
+  #score { font-size: 72px; }
+  #camera { width: 118px; bottom: 74px; left: 12px; }
+  [data-scene=menu].camera-on #camera { display: none; }
+  .switch button { padding: 7px 11px; white-space: nowrap; }
+  #settings button { padding: 6px 12px; }
+}
+@media (max-width: 760px) {
+  #menu { top: 2.5vh; }
+  #menu h1 { font-size: 50px; }
+  #how { font-size: 19px; margin: 8px 0 10px; }
+  #worlds { margin-bottom: 12px; }
+  #worlds canvas { height: 60px; }
+  #modes { gap: 7px; }
+  #modes button { padding: 5px 14px; }
+  .switch { margin-top: 10px; }
+  #note { font-size: 14px; margin-top: 9px; padding: 5px 12px; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  #menu { top: 8px; }
+  #menu h1 { font-size: 36px; }
+  #how { font-size: 16px; margin: 4px 0 6px; }
+  #worlds canvas { height: 44px; }
+  #modes span { font-size: 14px; line-height: 1.1; }
+  #modes b { font-size: 21px; }
+  #modes button { padding: 2px 14px; }
+}
+@media (min-height: 641px) and (max-height: 860px) and (min-width: 761px) {
+  #menu { top: 16px; transform: none; }
+  #menu h1 { font-size: 11vh; }
+  #how { font-size: 23px; margin: 1.4vh 0; }
+  #modes { gap: 8px; }
+  #modes button { padding: 6px 18px; }
+  .switch { margin-top: 12px; }
+  #note { margin-top: 10px; }
+}
+@media (max-height: 640px) and (min-width: 761px) {
+  #menu { top: 8px; transform: none; }
+  h1 { font-size: 44px; }
+  #worlds { margin-bottom: 10px; }
+  #worlds canvas { height: 46px; }
+  #how, #note { margin: 6px 0; }
+  #modes { gap: 6px; }
+  #modes button { padding: 4px 16px; }
+  .switch { margin-top: 8px; }
+}
+/* A phone on its side: the games sit next to each other, so the last one is not behind the settings. */
+@media (max-height: 520px) and (min-width: 600px) {
+  #menu { top: 8px; left: 18px; width: calc(100vw - 36px); transform: none; }
+  #menu h1 { font-size: 34px; }
+  #how { font-size: 16px; margin: 4px 0; }
+  #worlds { margin-bottom: 8px; width: min(100%, 560px); }
+  #worlds canvas { height: 38px; }
+  #modes { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #modes button { padding: 4px 12px; }
+  #modes b { font-size: 20px; }
+  #modes :is(span, i), #note { display: none; }
+  .switch { margin-top: 6px; }
+  #settings { bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(#modes, #worlds) button { transition: none; } :is(#modes, #worlds) button:hover { transform: none; } }

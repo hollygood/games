@@ -1,0 +1,7 @@
+{
+  "title": "Shape Squeeze",
+  "tagline": "A silly wall is coming! Copy the shape and squeeze through the hole.",
+  "controls": ["webcam body shapes", "keyboard", "touch"],
+  "color": "#ff9ec4",
+  "order": 4
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Zest Storm",
+  "tagline": "Slice fruit out of the air with your hands. Leave the thunderclouds alone.",
+  "controls": ["webcam hand tracking", "mouse", "touch"],
+  "color": "#ff9416",
+  "order": 1
+}

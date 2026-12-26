@@ -1,0 +1,10 @@
+// Tells Cloudflare how to publish the games: plain files, no server code.
+// This is its own site and does not touch any other project in the account.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "games",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node make-website.mjs" },
+  "preview_urls": false, // older versions do not stay online at their own links
+  "assets": { "directory": "./site" }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flapjack</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='15' cy='17' r='13' fill='%23f9c65c' stroke='%234a2410' stroke-width='2'/><path d='M24 14l7 3-7 4z' fill='%23ff7a33'/><circle cx='19' cy='13' r='4' fill='%23fff'/><circle cx='20' cy='13' r='2' fill='%2323160e'/><rect x='7' y='1' width='12' height='6' rx='2' fill='%23ffe071' stroke='%234a2410' stroke-width='1.5'/></svg>">
+<link rel="preload" href="../../shared/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="menu">
+<canvas id="stage" aria-label="Flapjack play area"></canvas>
+
+<a id="home" href="../../">All games</a>
+
+<main id="menu">
+  <h1>Flapjack</h1>
+  <p id="how"></p>
+  <div id="worlds" role="group" aria-label="Who is flying?"></div>
+  <div id="modes"></div>
+  <div class="switch" role="group" aria-label="How to play">
+    <button id="useJump" aria-pressed="true">Jump (camera)</button>
+    <button id="useKeys" data-no-hand aria-pressed="false">Space bar or tap</button>
+  </div>
+  <p id="note"></p>
+</main>
+
+<section id="setup">
+  <h2 id="setupTitle">Starting the camera</h2>
+  <p id="setupText" role="status"></p>
+  <div class="row"><button id="setupRetry" class="main">Try again</button><button id="setupKeys" data-no-hand>Use the space bar</button><button id="setupBack">Menu</button></div>
+</section>
+
+<div id="hud">
+  <div id="time"></div>
+  <div id="score">0</div>
+  <div id="right"><div id="hearts" role="img"></div><button id="pause" aria-label="Pause"><span></span><span></span></button></div>
+</div>
+<p id="prompt"></p>
+
+<section id="paused" class="panel"><h2 id="pauseTitle">Paused</h2><p id="pauseText"></p>
+  <div class="row"><button id="resume" class="main">Carry on</button><button id="quit">Menu</button></div></section>
+
+<section id="over" class="panel"><h2 id="overTitle"></h2><div id="overScore"></div><p id="overStats"></p>
+  <div class="row"><button id="again" class="main">Fly again</button><button id="toMenu">Menu</button></div><p id="overHint"></p></section>
+
+<nav id="settings" aria-label="Settings">
+  <button id="music">Music</button>
+  <button id="sfx">Sounds</button>
+  <button id="size"></button>
+  <button id="cameraOff" data-no-hand>Turn camera off</button>
+  <button id="cameraOn">Turn camera on</button>
+</nav>
+
+<div id="camera"><video id="video" muted playsinline></video><canvas id="dots" width="480" height="360"></canvas><span id="cameraText"></span></div>
+<div id="live" role="status" class="offscreen"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

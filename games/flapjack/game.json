@@ -1,0 +1,7 @@
+{
+  "title": "Flapjack",
+  "tagline": "Jump for real to fly a little hero through four surprise worlds.",
+  "controls": ["webcam jumping", "keyboard", "touch"],
+  "color": "#ffd23f",
+  "order": 2
+}

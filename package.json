@@ -1,0 +1,12 @@
+{
+  "name": "game-studio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test",
+    "website": "node make-website.mjs",
+    "team": "node ai-agents/sync.mjs"
+  }
+}
