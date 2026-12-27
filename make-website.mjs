@@ -3,12 +3,13 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reportReadme } from './make-readme.mjs';
 import { headersFile, protectPage } from './security.mjs';
 import { listGames, shelfPage } from './shelf.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const SITE = join(ROOT, 'site');
-const PRIVATE = ['docs', 'tests', 'game.json', 'start.command'];
+const PRIVATE = ['docs', 'tests', 'game.json', 'start.command', 'screenshot.jpg'];
 
 const copy = (from) =>
   cp(join(ROOT, from), join(SITE, from), {
@@ -34,3 +35,4 @@ await writeFile(join(SITE, 'index.html'), protectPage(shelfPage(games)));
 await writeFile(join(SITE, '_headers'), headersFile());
 await writeFile(join(SITE, '.nojekyll'), ''); // tells GitHub Pages to serve the files as they are
 console.log(`site/ is ready with: ${games.map((g) => g.title ?? g.slug).join(', ')}`);
+await reportReadme(ROOT);

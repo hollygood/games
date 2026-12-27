@@ -119,10 +119,12 @@ test('a real move arrives quickly', () => {
 });
 
 test('no hand is up while hand control is off', () => {
-  globalThis.localStorage = { getItem: () => 'off' };
+  globalThis.document = {};
+  globalThis.sessionStorage = { getItem: () => null };
   try {
     assert.deepEqual(settle(new BodyHand(), body({ right: [0.5, 0] })), []);
   } finally {
-    delete globalThis.localStorage;
+    delete globalThis.document;
+    delete globalThis.sessionStorage;
   }
 });

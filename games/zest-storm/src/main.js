@@ -104,7 +104,7 @@ function showMenu() {
     { look: 'orange', label: MODES.rush.name, sub: best('rush'), key: '2', go: () => play('rush') },
     { look: 'dragonfruit', label: MODES.breeze.name, sub: best('breeze'), key: '3', go: () => play('breeze') },
   ]);
-  say('Menu. Slice a fruit, or hold a hand on it, to choose a mode.');
+  say(handsAllowed() ? 'Menu. Slice a fruit, or hold a hand on it, to choose a mode.' : 'Menu. Click a fruit to choose a mode.');
 }
 
 function play(modeId) {
@@ -165,7 +165,8 @@ function coach() {
   if (!text) {
     if (hands && scene === 'paused' && autoPaused) text = 'Hold up one hand to carry on!';
     else if (!hands) text = 'Drag through a fruit, or click it.';
-    else text = !handSeen() ? 'Hold up one hand!' : handsAllowed() ? 'Hold your finger on a fruit, or slice it!' : 'Slice a fruit!';
+    else if (!handsAllowed()) text = scene === 'menu' ? 'Click a fruit, then slice with your hand!' : 'Click a fruit to choose.';
+    else text = handSeen() ? 'Hold your finger on a fruit, or slice it!' : 'Hold up one hand!';
   }
   for (const p of document.querySelectorAll('.coach')) {
     if (p.textContent !== text) p.textContent = text;
@@ -241,6 +242,7 @@ function stroke(blade, s) {
 
   if (choices.length) {
     if (sceneTime < 0.7) return; // the last swing of a game must not press a button
+    if (blade.source === 'hand' && !handsAllowed()) return; // hand control is off, so hands only play
     const hit = choices.find((c) => !c.cut && distanceToSegment(c.x, c.y, s.from, s.to) < RADIUS * 1.1);
     if (hit) pick(hit, dir, s.speed);
     return;
@@ -671,7 +673,7 @@ function drawChoice(c) {
 /** Until a hand is seen, a pretend one shows what to do. No reading needed. */
 function drawDemoHand() {
   const c = choices[0];
-  if (!c || c.cut || (scene !== 'menu' && scene !== 'over') || handSeen() || !document.body.classList.contains('hands')) return;
+  if (!c || c.cut || (scene !== 'menu' && scene !== 'over') || handSeen() || !handsAllowed() || !document.body.classList.contains('hands')) return;
   const p = effects.calm ? 1 : Math.min(1, (sceneTime % 3.4) / 1.3);
   const rise = 1 - (1 - p) ** 3;
   c.held = effects.calm || p < 1 ? 0 : Math.min(1, ((sceneTime % 3.4) - 1.3) / 1.4) * HOLD * 0.99;

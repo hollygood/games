@@ -21,6 +21,7 @@ Read `docs/design.md`, `docs/controls.md` and `docs/build-notes.md` if they exis
 3. Check each rule in the design against what really happens.
 4. Then try to break it: nothing pressed, everything pressed, two things in the same frame, resize, hide the tab, refuse the camera, restart ten times, narrow window, no sound.
 5. Check that other games still work if anything in `shared/` changed.
+6. When a new game passes, or its look has changed, save `games/<slug>/screenshot.jpg` as TEAM.md describes and run `node make-readme.mjs`.
 
 ## Reporting
 - Each bug gets: what you did, what happened, what should have happened, how bad it is (blocks play, hurts play, cosmetic) and who should take it.

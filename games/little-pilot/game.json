@@ -1,0 +1,7 @@
+{
+  "title": "Little Pilot",
+  "tagline": "Your arms are the wings! Take off, tilt through the hoops and land your plane.",
+  "controls": ["webcam arm wings", "keyboard", "mouse", "touch"],
+  "color": "#8ec9ff",
+  "order": 7
+}

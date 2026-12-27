@@ -9,6 +9,7 @@
 | Music | | Button | M |
 | Camera off or on | | Button in the menu and while paused | |
 
+- Choosing by hand needs "Hand control" switched on, on the page that lists the games. While it is off, a hand only slices during play and menus need a click or a key.
 - Follows the tip of the index finger, on up to two hands. A second hand is noticed within about 0.6 s.
 - The tip on screen is drawn a little ahead of the last camera picture, where the hand should be by now (`shared/motion/glide.js`). Cuts are judged on the real positions.
 - Slow movement does not cut. The swing has to pass 620 units/s (the screen is 1000 units tall), or 800 in menus.

@@ -31,9 +31,9 @@ function show(on) {
 }
 async function turnOn() {
   $('hands').disabled = true;
-  allowHands(true);
   try {
     await tracker.start((step) => say(step === 'camera' ? 'Choose Allow if your browser asks.' : 'Getting the camera ready...'));
+    allowHands(true);
     rememberCamera(true);
     show(true);
     pointer.rest();
@@ -45,18 +45,20 @@ async function turnOn() {
 }
 function turnOff(text = '') {
   tracker.stop();
+  allowHands(false); // in the games too, until it is switched on here again
   rememberCamera(false);
   pointer.update([], performance.now());
   show(false);
   say(text);
 }
 $('hands').onclick = () => {
-  if (!tracker.running) return turnOn();
-  allowHands(false); // in the games too, until it is switched on here again
-  turnOff();
+  if (tracker.running) turnOff();
+  else turnOn();
 };
 $('hands').hidden = false;
+// Off stays off, also when a game used the camera in between. The next game then asks before it films.
 if (cameraWanted() && handsAllowed()) turnOn();
+else turnOff();
 // The Back button can bring this page back exactly as it was left, without its camera.
 addEventListener('pagehide', () => tracker.stop());
 addEventListener('pageshow', (e) => e.persisted && location.reload());

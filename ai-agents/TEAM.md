@@ -55,17 +55,19 @@ When two documents disagree: the owner's words come first, then the brief, then 
 ```
 start.command          opens the shelf with every game
 make-website.mjs       makes site/, the files to put on a web host
+make-readme.mjs        fills the picture list in README.md from the game folders
 security.mjs           browser rules for every page, on this computer and online
 publish.command        puts site/ online with Cloudflare. Only with the owner's yes, each time. Then run it with --yes
 talk-to-boss.command   opens a conversation with the Boss
 ai-agents/roles/       one file per role. Edit roles here only
 ai-agents/templates/   blank documents for a new game or a new role
-games/<slug>/          one folder per game: start.command, game.json, index.html, src/, tests/, docs/
+games/<slug>/          one folder per game: start.command, game.json, screenshot.jpg, index.html, src/, tests/, docs/
 shared/                code more than one game can use: motion, audio, fonts, vendor
 ```
 
 A game appears on the shelf when it has a `game.json` with `title`, `tagline`, `controls`, `color` and `order`.
 Every game also gets its own `start.command`, copied unchanged from `ai-agents/templates/`, which opens that game directly.
+A game appears in `README.md` when it also has a `screenshot.jpg`: 1280 x 720, taken in the middle of play, with no real person in it. The tester saves it once the game passes, takes it again when the game's look changes, and runs `node make-readme.mjs`. Never edit that list by hand.
 Changing something in `shared/` means every game that uses it is tested again.
 
 ## Every game
@@ -76,6 +78,6 @@ Changing something in `shared/` means every game that uses it is tested again.
 - Never stores or sends camera or microphone data.
 - If it uses the camera: has a "Turn camera off" button in the menu and while paused that really stops the camera, not just hides the picture. The game carries on with other controls, and a "Turn camera on" button in the same place starts it again without losing the game. It also rests while the player is in another tab (`shared/motion/camera-tracker.js` does this).
 - Loads nothing from, and sends nothing to, any other site. `security.mjs` makes the browser enforce this. Do not loosen it without the owner's yes.
-- If it uses the camera: every choice can be made by hand, from the list of games to going back, by holding a hand on a button (`shared/motion/hand-pointer.js`). The player can switch this off with "Hand control" on the page that lists the games: `HandPointer` obeys by itself, and `handsAllowed()` in `shared/motion/camera-choice.js` says when not to ask for a hand. Only turning the camera off or choosing another control needs a click. Use ordinary buttons and links so this works by itself, and have an "All games" link in the menu, while paused and when a game is over. Every button, corners included, can be reached with the whole hand inside the camera picture, for a small child, an adult and someone close by.
+- If it uses the camera: every choice can be made by hand, from the list of games to going back, by holding a hand on a button (`shared/motion/hand-pointer.js`). This works only while "Hand control" is on, a switch on the page that lists the games that starts off. While it is off, no menu in any game may react to a hand or a swing, no camera starts by itself, and playing by moving still works: `HandPointer` obeys by itself, and `handsAllowed()` in `shared/motion/camera-choice.js` says when not to ask for a hand. Only turning the camera off or choosing another control needs a click. Use ordinary buttons and links so this works by itself, and have an "All games" link in the menu, while paused and when a game is over. Every button, corners included, can be reached with the whole hand inside the camera picture, for a small child, an adult and someone close by.
 - If it is started or steered by moving: the next thing to do is always on screen in a few big words that a child can read from where they stand. Test it by standing back.
 - Can be paused, muted, and played without special equipment.
