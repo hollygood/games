@@ -20,6 +20,7 @@ Small browser games you play by moving in front of a camera. They also work with
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="https://games.health-checker.workers.dev/games/little-pilot/"><img src="games/little-pilot/screenshot.jpg" alt="Little Pilot being played" width="400"></a><br><b><a href="https://games.health-checker.workers.dev/games/little-pilot/">Little Pilot</a></b><br>Your arms are the wings! Take off, tilt through the hoops and land your plane.</td>
+    <td width="50%" valign="top"><a href="https://games.health-checker.workers.dev/games/hiccup-lagoon/"><img src="games/hiccup-lagoon/screenshot.jpg" alt="Hiccup Lagoon being played" width="400"></a><br><b><a href="https://games.health-checker.workers.dev/games/hiccup-lagoon/">Hiccup Lagoon</a></b><br>Clap to hiccup a bubble! Match three and set the lagoon's friends free.</td>
   </tr>
 </table>
 <!-- /games -->
@@ -36,6 +37,7 @@ Small browser games you play by moving in front of a camera. They also work with
 - **River Raft:** choose a game, allow the camera, stand back in the middle of the picture with free floor on both sides, and step left or right to steer. Duck under the branches.
 - **Goal Keeper:** choose a game, allow the camera, stand back until your raised hands are in the picture, and stop the ball with any part of your body. The yellow ring shows where it will come.
 - **Little Pilot:** choose a flight, allow the camera, and stand back until both arms fit in the picture. Spread your arms to take off, tilt them to steer, lift both for a spin, and lower them to land.
+- **Hiccup Lagoon:** choose a game, allow the camera, and stand back until your tummy and both hands are in the picture. Clap to shoot a bubble. Move both hands to aim, tilt them to turn the wheel, or step left and right in the rain.
 
 Or in Terminal, from this folder: `node start.mjs zest-storm`
 

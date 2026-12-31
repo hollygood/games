@@ -1,0 +1,7 @@
+{
+  "title": "Hiccup Lagoon",
+  "tagline": "Clap to hiccup a bubble! Match three and set the lagoon's friends free.",
+  "controls": ["webcam clapping and moving", "keyboard", "mouse", "touch"],
+  "color": "#ffa9bd",
+  "order": 8
+}
